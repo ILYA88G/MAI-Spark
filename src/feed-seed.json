@@ -1,0 +1,97 @@
+[
+  {
+    "id": "avito-ml-cup-2026",
+    "category": "hackathon",
+    "title": "Avito ML Cup · персональное ранжирование",
+    "summary": "Постройте модель, которая предсказывает, какие объявления заинтересуют пользователей. На платформе соревнования доступны данные и стартовый пример решения.",
+    "timing": "Онлайн · заявки до 8 декабря, 23:59 МСК",
+    "deadline": "2026-12-08",
+    "context": "Авито Тех · машинное обучение",
+    "sourceUrl": "https://ods.ai/competitions/avitotechrecsys2026",
+    "image": "hackathon"
+  },
+  {
+    "id": "msu-ai-case-2026",
+    "category": "case",
+    "title": "Кадровый резерв в ИИ",
+    "summary": "Студенты разных вузов решат бизнес-кейсы и покажут, как проверяли ответы ИИ. Соревнование пройдёт в кластере «Ломоносов» в Москве.",
+    "timing": "Заявки до 10 декабря или до набора команд · 15 декабря",
+    "deadline": "2026-12-10",
+    "context": "МГУ · командный кейс-чемпионат",
+    "sourceUrl": "https://www.econ.msu.ru/students/eas/events/Events.20261120155434_7257/",
+    "image": "championship"
+  },
+  {
+    "id": "kontur-keep-alive-2026",
+    "category": "hackathon",
+    "title": "Keep-Alive · соревнование по надёжности сервисов",
+    "summary": "За шесть часов участники найдут и устранят сбои на учебном стенде. Можно играть одному или собрать команду до пяти человек.",
+    "timing": "12 декабря, 10:00 МСК · онлайн",
+    "context": "Контур и Speach · SRE и DevOps",
+    "sourceUrl": "https://tech.kontur.ru/lp/keep-alive",
+    "image": "hackathon"
+  },
+  {
+    "id": "mosoblgaz-innovation-2026",
+    "category": "project",
+    "title": "Инноватика Мособлгаз",
+    "summary": "Предложите инженерное решение для газораспределения или теплоэнергетики. Студенты российских вузов могут подать заявку самостоятельно или командой до пяти человек.",
+    "timing": "Заявки до 15 декабря 2026",
+    "deadline": "2026-12-15",
+    "context": "Мособлгаз · студенческие проекты",
+    "sourceUrl": "https://innovatika-mosoblgaz.ru/concurs/",
+    "image": "workshop"
+  },
+  {
+    "id": "rzd-transport-research-2026",
+    "category": "project",
+    "title": "Железные дороги: движение к будущему",
+    "summary": "Конкурс принимает студенческие исследования по транспорту, логистике и применению ИИ на железных дорогах. Команда может представить одну работу, подготовленную с научным руководителем.",
+    "timing": "Работы принимаются до 20 декабря 2026",
+    "deadline": "2026-12-20",
+    "context": "РЖД · конкурс научных работ",
+    "sourceUrl": "https://www.vniizht.ru/news/xv-vserossiyskiy-konkurs-nauchnykh-rabot-sredi-studentov-i-aspirantov-po-transportnoy-problematike/",
+    "image": "championship"
+  },
+  {
+    "id": "yandex-ml-internship",
+    "category": "internship",
+    "title": "ML-стажировка в Яндексе",
+    "summary": "Стажёры работают с командой над задачами машинного обучения в продуктах Яндекса. Занятость и длительность согласуют в начале программы.",
+    "timing": "Приём круглый год · 3–6 месяцев",
+    "context": "Яндекс · машинное обучение",
+    "sourceUrl": "https://yandex.ru/yaintern/ml",
+    "image": "internship"
+  },
+  {
+    "id": "ozon-tech-internship",
+    "category": "internship",
+    "title": "Стажировка в Ozon Tech",
+    "summary": "Оплачиваемая программа для студентов технических специальностей. Открытые позиции по разработке, данным и другим направлениям можно посмотреть на сайте.",
+    "timing": "6 месяцев · отклик на открытые позиции",
+    "context": "Ozon Tech · разработка и данные",
+    "sourceUrl": "https://ozon.tech/internship/",
+    "image": "internship"
+  },
+  {
+    "id": "rostelecom-first-internship-2027",
+    "category": "internship",
+    "title": "Твоя первая стажировка в Ростелекоме",
+    "summary": "На оплачиваемую программу могут подать заявку студенты от третьего курса. Среди направлений есть ИТ, аналитика и инженерия связи.",
+    "timing": "Заявки на 2027 год · до 6 месяцев",
+    "context": "Ростелеком · ИТ и телеком",
+    "sourceUrl": "https://first.rt.ru/",
+    "image": "internship"
+  },
+  {
+    "id": "yookassa-mcp-hackathon-2026",
+    "category": "hackathon",
+    "title": "Хакатон ЮKassa по MCP",
+    "summary": "Участники создают прототипы ИИ-помощников для задач бизнеса или платежей. Подать заявку можно одному или командой.",
+    "timing": "Заявки до 4 декабря · онлайн 5–6 декабря",
+    "deadline": "2026-12-04",
+    "context": "ЮKassa · финтех и ИИ",
+    "sourceUrl": "https://promo.yookassa.ru/mcphackaton",
+    "image": "hackathon"
+  }
+]

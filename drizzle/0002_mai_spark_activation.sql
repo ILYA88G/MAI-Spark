@@ -1,0 +1,1 @@
+ALTER TABLE `mai_accounts` ADD `activated_at` integer;

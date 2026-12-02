@@ -1,0 +1,1 @@
+DROP TABLE `mai_maintenance_two_keeper_receipt`;
