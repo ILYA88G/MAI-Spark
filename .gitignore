@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.mai-spark-data/
+.dev.vars
+.openai/local/
+.env
+.env.local

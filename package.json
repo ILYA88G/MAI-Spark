@@ -1,0 +1,13 @@
+{
+  "name": "mai-spark",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/self-host.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.0"
+  }
+}

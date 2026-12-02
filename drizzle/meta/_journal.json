@@ -1,0 +1,90 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1795042577820,
+      "tag": "0000_mai_spark",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795044167367,
+      "tag": "0001_mai_spark_auth",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795047612718,
+      "tag": "0002_mai_spark_activation",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1795118338486,
+      "tag": "0003_mai_spark_messages",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1795122255361,
+      "tag": "0004_mai_spark_news",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1795430411400,
+      "tag": "0005_mai_spark_chat_media",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1795432549370,
+      "tag": "0006_mai_spark_open_projects_public_profiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1795635532056,
+      "tag": "0007_mai_spark_account_codes",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1795809433598,
+      "tag": "0008_mai_spark_team_tools",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1795991944146,
+      "tag": "0009_mai_spark_recruitment_and_chats",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1796044532764,
+      "tag": "0010_maintenance_receipt",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1796044587837,
+      "tag": "0011_retire_maintenance_receipt",
+      "breakpoints": true
+    }
+  ]
+}
