@@ -1,0 +1,79 @@
+.profile-visibility {
+  display: grid;
+  min-width: 0;
+  gap: .45rem;
+  margin: 0 0 .92rem;
+  border: 0;
+  padding: 0;
+}
+
+.profile-visibility legend {
+  margin-bottom: .48rem;
+  padding: 0;
+}
+
+.profile-visibility-row, .project-flexibility {
+  display: grid;
+  min-width: 0;
+  min-height: 2.75rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: .58rem;
+  border: 1px solid var(--line);
+  border-radius: var(--small-radius);
+  background: var(--surface-sunken);
+  padding: .61rem .69rem;
+  cursor: pointer;
+}
+
+:is(.profile-visibility-row, .project-flexibility):has(> input:checked) {
+  border-color: var(--border);
+  background: var(--surface-raised);
+}
+
+:is(.profile-visibility-row, .project-flexibility):has(> input:focus-visible) {
+  border-color: var(--focus);
+}
+
+:is(.profile-visibility-row, .project-flexibility):has(> input:disabled) { cursor: default; }
+
+:is(.profile-visibility-row, .project-flexibility) > input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  margin: .16rem 0 0;
+}
+
+.profile-visibility-copy {
+  display: grid;
+  min-width: 0;
+  gap: .16rem;
+  overflow-wrap: anywhere;
+}
+
+.profile-visibility-copy strong, .project-flexibility span {
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.profile-telegram {
+  color: var(--highlight-text);
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+[data-project-flexibility] { margin-bottom: .92rem; }
+
+.profile-author-link { text-underline-offset: .22em; }
+.profile-author-link:hover { color: var(--highlight-text); }
+
+.team-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .2rem .9rem;
+}
+
+.team-card-actions .team-delete-button { color: var(--danger); }

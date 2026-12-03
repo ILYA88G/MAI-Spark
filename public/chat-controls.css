@@ -1,0 +1,192 @@
+.message-composer > textarea.form-input {
+  grid-column: 1 / -1;
+}
+
+.message-composer-tools {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .34rem;
+}
+
+.message-composer > button[type="submit"] {
+  min-height: 2.75rem;
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.message-composer :is(.message-attach, .message-preview-remove) {
+  display: inline-flex;
+  min-height: 2.58rem;
+  align-items: center;
+  justify-content: center;
+  gap: .39rem;
+  border: 1px solid var(--border);
+  border-radius: var(--small-radius);
+  background: var(--surface-raised);
+  color: var(--ink);
+  padding: .32rem .56rem;
+  font-size: .84rem;
+  font-weight: 750;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.message-composer .message-attach {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  padding: 0;
+}
+
+.message-composer :is(.message-attach, .message-preview-remove):where(:not(:disabled)):hover {
+  border-color: var(--border-strong);
+  background: var(--surface-active);
+}
+
+.message-composer .message-attach svg {
+  width: 1.17rem;
+  height: 1.17rem;
+}
+
+.message-file-input:not([hidden]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+.message-composer-tools:has(.message-file-input:focus-visible) .message-attach {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.message-composer-preview {
+  display: grid;
+  min-width: 0;
+  grid-column: 1 / -1;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .66rem;
+  border: 1px solid var(--line);
+  border-radius: var(--small-radius);
+  background: var(--surface-sunken);
+  padding: .43rem;
+}
+
+.message-composer-preview :is(img, video) {
+  display: block;
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: .29rem;
+  background: var(--dark);
+  object-fit: cover;
+}
+
+.message-preview-name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted-strong);
+  font-size: .87rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.message-composer .message-preview-remove {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  flex: none;
+}
+
+.message-composer-status {
+  min-width: 0;
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+
+.message-composer .message-error {
+  border-inline-start: 2px solid var(--danger);
+  border-radius: .16rem;
+  background: var(--danger-surface);
+  padding: .33rem .54rem;
+}
+
+.message-attachment {
+  display: block;
+  max-width: 100%;
+  overflow: clip;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: .48rem;
+  background: var(--dark);
+}
+
+.message-attachment:focus-visible { outline-offset: -2px; }
+.message-attachment + p, .message-bubble p + .message-attachment { margin-top: .45rem; }
+
+.message-attachment:is(img, video), .message-attachment :is(img, video) {
+  display: block;
+  max-width: min(100%, 27rem);
+  max-height: min(21rem, 54dvh);
+  object-fit: contain;
+}
+
+.message-attachment video { width: min(100%, 27rem); }
+
+.message-bubble-actions {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .05rem .58rem;
+  margin-top: .26rem;
+}
+
+.message-bubble-actions .message-time { margin-top: 0; }
+
+.message-bubble-actions .message-delete {
+  min-height: 1.6rem;
+  border: 1px solid transparent;
+  border-radius: .31rem;
+  color: var(--muted);
+  padding: .15rem .32rem;
+  font-size: .75rem;
+  text-underline-offset: .16em;
+}
+
+.message-bubble-actions .message-delete:hover {
+  border-color: var(--danger-border);
+  background: var(--danger-surface-hover);
+  color: var(--danger);
+}
+
+@media (max-width: 31rem) {
+  .message-composer { column-gap: .35rem; }
+
+  .message-composer > textarea.form-input {
+    max-height: 6.25rem;
+    font-size: 1rem;
+  }
+
+  .message-composer .message-preview-remove {
+    padding-inline: .42rem;
+    font-size: .79rem;
+  }
+
+  .message-attachment:is(img, video), .message-attachment :is(img, video) {
+    max-height: min(16rem, 43dvh);
+  }
+
+  .message-bubble-actions .message-delete { min-height: 1.85rem; }
+}

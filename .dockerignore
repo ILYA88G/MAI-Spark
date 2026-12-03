@@ -1,0 +1,8 @@
+.git
+.mai-spark-data
+.openai/local
+.dev.vars
+.env
+.env.*
+dist
+node_modules
