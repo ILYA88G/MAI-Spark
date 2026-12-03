@@ -1,0 +1,16 @@
+.feed-status { margin-top: 1rem; color: var(--muted); }
+[data-news-grid] .news-card { position: relative; }
+[data-news-grid] .news-card:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.news-details {
+  border: 0;
+  border-radius: .2rem;
+  background: transparent;
+  padding: .25rem 0;
+}
+
+.news-details::after { position: absolute; inset: 0; content: ""; }
+.news-footer .news-timing { flex: 1 1 9rem; color: var(--accent-text); }
+.news-footer .news-expired { color: var(--muted); }
+.news-closed { margin-top: .22rem; color: var(--muted); font-size: .81rem; }
+.feed-item-timing { color: var(--accent-text); }

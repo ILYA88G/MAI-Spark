@@ -1,0 +1,63 @@
+.password-input-wrap {
+  position: relative;
+  display: block;
+}
+
+.password-input-wrap .form-input {
+  width: 100%;
+  min-height: 2.8rem;
+  padding-inline-end: 3.5rem;
+}
+
+.password-toggle {
+  position: absolute;
+  inset-block: .15rem;
+  inset-inline-end: .18rem;
+  display: grid;
+  width: 2.75rem;
+  place-items: center;
+  border: 0;
+  border-radius: var(--small-radius);
+  background: transparent;
+  color: var(--muted-strong);
+  padding: 0;
+}
+
+.password-toggle:hover, .password-toggle[aria-pressed="true"] {
+  background: var(--surface-active);
+  color: var(--accent-text);
+}
+
+.password-toggle:focus-visible { outline-offset: -2px; }
+.password-toggle svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.6; }
+
+.recruitment-status {
+  display: grid;
+  gap: .36rem;
+  width: 100%;
+  color: var(--muted-strong);
+  margin-block: .35rem .65rem;
+  font-size: .89rem;
+}
+
+.recruitment-status > div { display: flex; flex-wrap: wrap; align-items: center; gap: .28rem .78rem; }
+.recruitment-status strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.recruitment-status small { color: var(--muted-strong); font-size: .81rem; }
+.recruitment-closed span { color: var(--success); font-weight: 760; }
+
+.recruitment-progress {
+  display: block;
+  width: 100%;
+  height: .43rem;
+  overflow: hidden;
+  border: none;
+  border-radius: 1rem;
+  background: var(--surface-sunken);
+  accent-color: var(--accent);
+}
+
+.recruitment-progress::-webkit-progress-bar { background: var(--surface-sunken); }
+.recruitment-progress::-webkit-progress-value { background: var(--accent); border-radius: 1rem; }
+.recruitment-progress::-moz-progress-bar { background: var(--accent); border-radius: 1rem; }
+.recruitment-closed .recruitment-progress::-webkit-progress-value { background: var(--success); }
+.recruitment-closed .recruitment-progress::-moz-progress-bar { background: var(--success); }
