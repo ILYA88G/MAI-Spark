@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#2e3440">
+  <meta name="description" content="Найдите команду для хакатона, пет-проекта или кейс-чемпионата, обсудите проект в личных сообщениях и узнайте о возможностях для студентов МАИ.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="MAI Spark">
+  <meta property="og:title" content="MAI Spark — найдите команду в МАИ">
+  <meta property="og:description" content="Команды, хакатоны и инженерные проекты для студентов МАИ.">
+  <meta property="og:image" content="https://mai-spark.abrdns.com/assets/hero-airfield-share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Самолёт взлетает над огнями аэродрома в сумерках">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>MAI Spark — возможности и команды для студентов МАИ</title>
+  <link rel="icon" type="image/png" href="/assets/mark.png">
+  <link rel="stylesheet" href="/styles.css?v=12">
+  <link rel="stylesheet" href="/design.css?v=11">
+  <link rel="stylesheet" href="/airfield.css?v=4">
+  <link rel="stylesheet" href="/feed.css?v=2">
+  <link rel="stylesheet" href="/team-role-filter.css?v=2">
+  <link rel="stylesheet" href="/chat-controls.css?v=4">
+  <link rel="stylesheet" href="/profile-visibility.css?v=2">
+  <link rel="stylesheet" href="/people.css?v=1">
+  <link rel="stylesheet" href="/team-tools.css?v=2">
+  <link rel="stylesheet" href="/presentation-fixes.css?v=1">
+  <script type="module" src="/app.js?v=26"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.3"/><rect x="14" y="4" width="6" height="6" rx="1.3"/><rect x="4" y="14" width="6" height="6" rx="1.3"/><rect x="14" y="14" width="6" height="6" rx="1.3"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.1A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 11.5h7"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1c0-2.7 2.1-5 5-5h4c2.9 0 5 2.3 5 5v1"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M10.5 6.1A11 11 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-2.8 3.2M6.2 7.7A19 19 0 0 0 2 12s3.5 6 10 6a11 11 0 0 0 4.3-.9"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="5.8"/><path d="m15.2 15.2 4 4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m20.6 11.4-8.8 8.8a5 5 0 0 1-7.1-7.1L15.3 2.5a3.3 3.3 0 0 1 4.7 4.7L9.4 17.9a1.7 1.7 0 0 1-2.4-2.4l8.8-8.8"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 10h16"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 13h18m-11 0v2h4v-2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5v19m-9.5-9.5h19M5.3 5.3l13.4 13.4m0-13.4L5.3 18.7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" data-page="feed" href="#feed" aria-label="MAI Spark, главная">
+        <img class="brand-mark" src="/assets/mark.png" width="38" height="38" alt="">
+        <span class="brand-name">MAI <span>Spark</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#feed" data-page="feed" class="nav-link is-active" aria-current="page"><svg aria-hidden="true"><use href="#i-grid"></use></svg><span>Лента</span></a>
+        <a href="#teams" data-page="teams" class="nav-link"><svg aria-hidden="true"><use href="#i-users"></use></svg><span>Поиск команды</span></a>
+        <a href="#people" data-page="people" class="nav-link"><svg aria-hidden="true"><use href="#i-user"></use></svg><span>Люди</span></a>
+        <a href="#messages" data-page="messages" class="nav-link"><svg aria-hidden="true"><use href="#i-message"></use></svg><span>Сообщения</span><span class="nav-unread" data-chat-unread hidden></span></a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" type="button" aria-label="Открыть поиск" data-action="search"><svg aria-hidden="true"><use href="#i-search"></use></svg></button>
+        <a class="profile-button" href="#profile" data-page="profile"><svg aria-hidden="true"><use href="#i-user"></use></svg><span>Мой профиль</span></a>
+      </div>
+    </div>
+  </header>
+  <main class="site-main">
+    <section data-view="feed" aria-label="Лента MAI Spark">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="hero-kicker">Студенческое сообщество МАИ</p>
+          <h1 id="hero-title" class="hero-label">MAI Spark</h1>
+          <figure class="hero-quotation">
+            <blockquote class="hero-quote"><p>«Загляните в свои собственные души и найдите в них искру правды, которую боги поместили в каждое сердце и из которой только вы сами сможете раздуть пламя».</p></blockquote>
+            <figcaption class="hero-quote-credit">Сократ</figcaption>
+          </figure>
+          <div class="hero-actions">
+            <a class="button primary" href="#teams" data-page="teams"><svg aria-hidden="true"><use href="#i-users"></use></svg>Найти команду</a>
+            <button class="button hero-secondary" type="button" data-action="publish"><svg aria-hidden="true"><use href="#i-plus"></use></svg>Создать объявление</button>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img class="hero-art" src="/assets/hero-airfield.webp" alt="Самолёт взлетает над огнями аэродрома в сумерках" width="1536" height="1024" fetchpriority="high">
+        </div>
+      </section>
+      <div class="dashboard-grid">
+        <section class="feed-section" aria-labelledby="feed-title">
+          <div class="section-heading">
+            <div><h2 id="feed-title">Лента возможностей</h2><p>Хакатоны, чемпионаты, стажировки и проекты</p></div>
+          </div>
+          <div class="filter-bar" aria-label="Категории возможностей">
+            <button type="button" class="filter-chip is-active" aria-pressed="true" data-feed-filter="all">Все</button>
+            <button type="button" class="filter-chip" aria-pressed="false" data-feed-filter="hackathon">Хакатоны</button>
+            <button type="button" class="filter-chip" aria-pressed="false" data-feed-filter="case">Чемпионаты</button>
+            <button type="button" class="filter-chip" aria-pressed="false" data-feed-filter="internship">Стажировки</button>
+            <button type="button" class="filter-chip" aria-pressed="false" data-feed-filter="project">Проекты</button>
+          </div>
+          <div class="news-grid" data-news-grid aria-busy="true"></div>
+          <p class="feed-status" data-feed-status role="status">Загружаем ленту…</p>
+          <p class="feed-status" data-feed-empty hidden>В этой категории пока нет объявлений.</p>
+        </section>
+        <aside class="team-sidebar" aria-labelledby="sidebar-title">
+          <div class="section-heading"><div><h2 id="sidebar-title">Поиск команды</h2><p>Найдите людей для своей идеи</p></div></div>
+          <div class="sidebar-controls"><button type="button" class="button primary" data-action="publish"><svg aria-hidden="true"><use href="#i-plus"></use></svg>Создать объявление</button></div>
+          <div class="sidebar-card">
+            <div class="sidebar-list" data-sidebar-teams>
+              <button class="sidebar-item" type="button" data-post="demo-telemetry">
+                <span class="sidebar-avatar avatar--orbit" aria-hidden="true">◉</span>
+                <span class="sidebar-item-content"><span class="sidebar-meta">lera_orbit <span>· Ищет команду</span><span class="sidebar-demo"> · Демо</span></span><strong>Визуализация полётной телеметрии</strong><span class="sidebar-role">Frontend · Аналитик данных · UI/UX-дизайнер</span></span>
+                <svg class="sidebar-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+              </button>
+              <button class="sidebar-item" type="button" data-post="demo-runway">
+                <span class="sidebar-avatar avatar--plane" aria-hidden="true">⌁</span>
+                <span class="sidebar-item-content"><span class="sidebar-meta">krylov_lab <span>· Ищет участника</span><span class="sidebar-demo"> · Демо</span></span><strong>Тренажёр распознавания разметки ВПП</strong><span class="sidebar-role">Computer Vision</span></span>
+                <svg class="sidebar-chevron" aria-hidden="true"><use href="#i-chevron"></use></svg>
+              </button>
+            </div>
+            <a href="#teams" class="sidebar-all" data-page="teams">Все объявления</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section class="inner-page" data-view="teams" hidden aria-labelledby="team-title">
+      <div class="page-heading">
+        <div><h1 id="team-title">Поиск команды</h1><p>Найди команду для своей идеи или пригласи участников в проект.</p></div>
+        <button class="button primary" type="button" data-action="publish"><svg aria-hidden="true"><use href="#i-plus"></use></svg>Создать объявление</button>
+      </div>
+      <div class="team-toolbar">
+        <div class="filter-bar" aria-label="Тип объявления">
+          <button class="filter-chip is-active" type="button" aria-pressed="true" data-team-filter="all">Все объявления</button>
+          <button class="filter-chip" type="button" aria-pressed="false" data-team-filter="team">Ищут команду</button>
+          <button class="filter-chip" type="button" aria-pressed="false" data-team-filter="members">Ищут участников</button>
+        </div>
+        <div class="team-search input-wrap">
+          <svg aria-hidden="true"><use href="#i-search"></use></svg>
+          <input type="search" placeholder="Поиск по проекту" aria-label="Поиск по проекту" data-team-search>
+        </div>
+        <div class="team-role-filter" data-team-role>
+          <div class="team-role-control">
+            <label class="team-role-label" for="team-role-search">Фильтр по роли</label>
+            <input id="team-role-search" type="text" data-team-role-input autocomplete="off" maxlength="72" placeholder="Все роли" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="team-role-options">
+            <button type="button" data-team-role-clear aria-label="Очистить фильтр по роли" hidden>×</button>
+          </div>
+          <div class="team-role-menu" data-team-role-menu hidden>
+            <ul id="team-role-options" class="team-role-options" data-team-role-options role="listbox" aria-label="Роли"></ul>
+            <p class="team-role-empty" data-team-role-empty role="status" hidden>Ничего не найдено</p>
+          </div>
+        </div>
+      </div>
+      <div class="team-list" data-team-list aria-live="polite"><p>Загружаем объявления…</p></div>
+    </section>
+    <section class="inner-page" data-view="people" hidden aria-labelledby="people-title">
+      <div class="page-heading"><h1 id="people-title">Люди</h1></div>
+      <form class="people-filters" data-people-search role="search" aria-label="Поиск людей">
+        <label class="people-filter"><span>Ник</span><input type="search" name="nickname" data-people-nickname placeholder="Поиск по нику" maxlength="32" autocomplete="off" spellcheck="false"></label>
+        <label class="people-filter"><span>Роль</span><input type="search" name="role" placeholder="Например, DevOps" maxlength="72" autocomplete="off"></label>
+        <button type="submit" class="button primary"><svg aria-hidden="true"><use href="#i-search"></use></svg>Найти</button>
+      </form>
+      <div class="people-grid" data-people-list aria-busy="false"></div>
+      <p class="people-status" data-people-status role="status" hidden></p>
+      <button type="button" class="button button-secondary people-more" data-people-more hidden>Показать ещё</button>
+    </section>
+    <section class="inner-page" data-view="profile" hidden aria-labelledby="profile-title">
+      <div class="page-heading"><div><h1 id="profile-title">Мой профиль</h1><p>Расскажи о себе и о том, какую роль хочешь взять в команде.</p></div></div>
+      <div class="profile-summary" data-profile-summary aria-live="polite"><p>Загружаем профиль…</p></div>
+      <div class="portfolio" data-portfolio hidden></div>
+      <section class="profile-posts" data-profile-posts aria-label="Мои объявления" hidden></section>
+    </section>
+    <section class="inner-page" data-view="public-profile" hidden aria-labelledby="public-profile-title">
+      <div class="page-heading"><h1 id="public-profile-title">Публичный профиль</h1></div>
+      <div class="profile-summary" data-public-profile-summary aria-live="polite"></div>
+    </section>
+    <section class="inner-page messages-page" data-view="messages" hidden aria-labelledby="messages-title">
+      <div class="page-heading"><h1 id="messages-title">Сообщения</h1></div>
+      <div data-messages-root></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner"><a class="brand" href="#feed" data-page="feed"><img class="brand-mark" src="/assets/mark.png" alt="" width="28" height="28"><span class="brand-name">MAI <span>Spark</span></span></a><p>Платформа для студентов МАИ</p></div>
+  </footer>
+</body>
+</html>
