@@ -99,7 +99,7 @@ async function saveEntry(request, db, actor, id) {
       `).bind(...fields, now, id, actor)
     : db.prepare(`
         INSERT INTO mai_portfolio_entries (id, user_id, title, category, role, event_date, description, created_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING ${entryFields}
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING ${entryFields}
       `).bind(crypto.randomUUID(), actor, ...fields, now, now);
 
   const row = await statement.first();

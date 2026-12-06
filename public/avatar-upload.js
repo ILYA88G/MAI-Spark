@@ -1,239 +1,263 @@
-import { moscowToday } from './auth-requirements.js';
-import { bindDateInput, formatDateInput, parseDateInput } from './date-input.js?v=1';
+const sourceByteLimit = 15 * 1024 * 1024;
+const encodedByteLimit = 200 * 1024;
+const storedAvatarPattern = /^\/avatars\/[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}\.(?:webp|jpg)$/;
+const heicBrands = new Set(['heic', 'heix', 'hevc', 'hevx', 'heim', 'heis', 'hevm', 'hevs']);
+export const defaultAvatarPath = '/assets/default-avatar.webp';
 
-const categories = {
-  hackathon: 'Хакатон',
-  project: 'Проект',
-  case: 'Кейс-чемпионат',
-  other: 'Другое',
-};
+export function isUploadedAvatar(value) {
+  return typeof value === 'string' && storedAvatarPattern.test(value);
+}
 
-const counters = [
-  ['applications', 'Подано заявок'],
-  ['accepted', 'Одобрено заявок'],
-  ['pending', 'На рассмотрении'],
-  ['declined', 'Отклонено заявок'],
-  ['announcements', 'Объявления'],
-];
+async function sourceFormat(file) {
+  const header = new Uint8Array(await file.slice(0, 64).arrayBuffer());
+  const matches = (offset, bytes) => bytes.every((byte, index) => header[offset + index] === byte);
+  const text = (offset) => String.fromCharCode(...header.subarray(offset, offset + 4));
+  if (matches(0, [0xff, 0xd8, 0xff])) return 'jpeg';
+  if (matches(0, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return 'png';
+  if (text(0) === 'RIFF' && text(8) === 'WEBP') return 'webp';
+  if (header.length < 16 || text(4) !== 'ftyp') return null;
 
-const dates = new Intl.DateTimeFormat('ru-RU', {
-  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
-});
-
-export function createPortfolio({ root, api, escapeHtml, openDialog, dialogActions, submitForm, notify }) {
-  let profileId = null;
-  let session = 0;
-  let data = null;
-  let problem = false;
-  let request = null;
-  let activeForm = null;
-
-  function dateMarkup(value) {
-    const date = new Date(`${value}T00:00:00Z`);
-    if (Number.isNaN(date.valueOf())) return '';
-    return `<time datetime="${escapeHtml(value)}">${dates.format(date)}</time>`;
+  const boxEnd = Math.min(new DataView(header.buffer).getUint32(0), header.length);
+  if (boxEnd < 16) return null;
+  if (heicBrands.has(text(8))) return 'heic';
+  for (let offset = 16; offset + 4 <= boxEnd; offset += 4) {
+    if (heicBrands.has(text(offset))) return 'heic';
   }
+  return null;
+}
 
-  function entryMarkup(entry, manual) {
-    const category = Object.hasOwn(categories, entry.category) ? categories[entry.category] : categories.other;
-    const title = escapeHtml(entry.title);
-    return `<li class="portfolio-entry">
-      <div class="portfolio-entry-content">
-        <p class="portfolio-entry-meta">${manual ? `<span>${category}</span>` : ''}${dateMarkup(entry.date)}</p>
-        <h4>${title}</h4>
-        <p>${escapeHtml(entry.role)}</p>
-        ${manual && entry.description ? `<p class="preserve-lines">${escapeHtml(entry.description)}</p>` : ''}
-      </div>
-      ${manual ? `<div class="portfolio-entry-actions">
-        <button type="button" class="text-button" data-portfolio-edit="${escapeHtml(entry.id)}" aria-label="Редактировать «${title}»">Редактировать</button>
-        <button type="button" class="text-button team-delete-button" data-portfolio-delete="${escapeHtml(entry.id)}" aria-label="Удалить «${title}»">Удалить</button>
-      </div>` : ''}
-    </li>`;
-  }
-
-  function listMarkup(entries, manual, message) {
-    return entries.length
-      ? `<ul class="portfolio-entries" role="list">${entries.map((entry) => entryMarkup(entry, manual)).join('')}</ul>`
-      : `<div class="portfolio-status"><p>${message}</p></div>`;
-  }
-
-  function render() {
-    root.hidden = !profileId;
-    if (!profileId) {
-      root.replaceChildren();
-      return;
-    }
-
-    const retry = problem ? `<div class="portfolio-status">
-      <p role="status">Не удалось ${data ? 'обновить' : 'загрузить'} портфолио.</p>
-      <button type="button" class="button button-secondary" data-portfolio-refresh>Повторить</button>
-    </div>` : '';
-    if (!data) {
-      root.innerHTML = retry || '<div class="portfolio-status"><p role="status">Загружаем статистику и портфолио…</p></div>';
-      return;
-    }
-
-    root.innerHTML = `
-      ${retry}
-      <section class="portfolio-section" aria-labelledby="portfolio-stats-title">
-        <div class="portfolio-section-head"><h2 id="portfolio-stats-title">Статистика</h2></div>
-        <dl class="portfolio-stats">${counters.map(([key, label]) => `
-          <div class="portfolio-stat"><dt>${label}</dt><dd>${Number(data.stats[key]) || 0}</dd></div>`).join('')}
-        </dl>
-      </section>
-      <section class="portfolio-section" aria-labelledby="portfolio-title">
-        <div class="portfolio-section-head">
-          <div><h2 id="portfolio-title">Портфолио</h2><p>Ваше участие в хакатонах, проектах и чемпионатах.</p></div>
-          <button type="button" class="button button-secondary" data-portfolio-add>Добавить участие</button>
-        </div>
-        <div class="portfolio-group">
-          <div class="portfolio-section-head"><h3>Мой опыт</h3></div>
-          ${listMarkup(data.entries, true, 'Добавьте хакатон или проект, в котором вы участвовали.')}
-        </div>
-        <div class="portfolio-group">
-          <div class="portfolio-section-head">
-            <div><h3>Приглашения в команды</h3><p>Здесь появляются проекты, команды которых одобрили ваши заявки.</p></div>
-          </div>
-          ${listMarkup(data.participation, false, 'Пока нет одобренных заявок.')}
-        </div>
-      </section>`;
-  }
-
-  function cancelRequest() {
-    request?.controller.abort();
-    request = null;
-  }
-
-  function refresh({ replace = false } = {}) {
-    if (!profileId) return Promise.resolve();
-    if (request && !replace) return request.promise;
-    if (request) cancelRequest();
-
-    const pending = { controller: new AbortController() };
-    request = pending;
-    problem = false;
-    if (!data) render();
-    pending.promise = api('portfolio', { signal: pending.controller.signal }).then((portfolio) => {
-      if (request !== pending) return;
-      if (!portfolio.stats || !Array.isArray(portfolio.entries) || !Array.isArray(portfolio.participation)) {
-        throw new Error('Не удалось загрузить портфолио.');
-      }
-      data = portfolio;
-      render();
-    }).catch((error) => {
-      if (request !== pending) return;
-      if (error.status === 401) {
-        setProfile(null);
-        return;
-      }
-      problem = true;
-      render();
-    }).finally(() => {
-      if (request === pending) request = null;
+async function loadImage(url) {
+  const image = new Image();
+  if (typeof image.decode === 'function') {
+    image.src = url;
+    await image.decode();
+  } else {
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = reject;
+      image.src = url;
     });
-    return pending.promise;
   }
+  return image;
+}
 
-  function setProfile(publicId) {
-    const next = publicId || null;
-    if (profileId === next) return;
-    cancelRequest();
-    const dialog = activeForm?.closest('dialog');
-    if (dialog?.open) dialog.close();
-    activeForm = null;
-    profileId = next;
-    session += 1;
-    data = null;
-    problem = false;
-    if (profileId) refresh();
-    else render();
-  }
+function canvasBlob(canvas, type, quality) {
+  return new Promise((resolve) => canvas.toBlob(resolve, type, quality));
+}
 
-  function openForm(title, fields, submitLabel, doneLabel, save, danger = false) {
-    openDialog(title, `<form class="portfolio-form" data-portfolio-form>${fields}
-      ${dialogActions(submitLabel)}</form>`, { dismissOnBackdrop: false });
-    const form = root.ownerDocument.querySelector('dialog[open] [data-portfolio-form]');
-    activeForm = form;
-    const formSession = session;
-    if (danger) {
-      form.querySelector('button[type="submit"]').classList.replace('button-primary', 'button-danger');
-    }
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (formSession !== session) return;
-      submitForm(form, async () => {
-        const change = await save(form);
-        if (formSession !== session) return;
-        const dialog = form.closest('dialog');
-        if (dialog?.open) dialog.close();
-        if (activeForm === form) activeForm = null;
-        const entries = data.entries.filter((entry) => entry.id !== change.id);
-        if (change.entry) entries.unshift(change.entry);
-        entries.sort((first, second) => second.date.localeCompare(first.date));
-        data = { ...data, entries };
-        render();
-        notify(doneLabel);
-        cancelRequest();
-        await refresh();
-      });
-    });
-    return form;
-  }
-
-  function editEntry(entry) {
-    const current = entry || {};
-    const form = openForm(entry ? 'Редактировать участие' : 'Добавить участие', `
-      <label class="form-field"><span class="form-label">Название *</span>
-        <input class="form-input" name="title" value="${escapeHtml(current.title)}" maxlength="100" required>
-      </label>
-      <label class="form-field"><span class="form-label">Тип *</span>
-        <select class="form-input" name="category" required>${Object.entries(categories).map(([key, label]) => `
-          <option value="${key}" ${current.category === key ? 'selected' : ''}>${label}</option>`).join('')}
-        </select>
-      </label>
-      <label class="form-field"><span class="form-label">Ваша роль *</span>
-        <input class="form-input" name="role" value="${escapeHtml(current.role)}" maxlength="72" required>
-      </label>
-      <label class="form-field"><span class="form-label">Дата участия *</span>
-        <input class="form-input" name="date" type="text" inputmode="numeric" autocomplete="off" placeholder="ДД/ММ/ГГГГ" value="${escapeHtml(formatDateInput(current.date))}" required>
-      </label>
-      <label class="form-field"><span class="form-label">Описание</span>
-        <textarea class="form-input" name="description" maxlength="500" rows="3" placeholder="Что вы сделали в проекте?">${escapeHtml(current.description)}</textarea>
-      </label>`, 'Сохранить', entry ? 'Участие обновлено' : 'Участие добавлено', async (form) => {
-      const { title, category, role, date, description } = form.elements;
-      const body = {
-        title: title.value.trim(), category: category.value, role: role.value.trim(),
-        date: parseDateInput(date.value), description: description.value.trim(),
-      };
-      if (!body.title || !body.role) throw new Error('Укажите название и свою роль.');
-      if (!body.date || body.date > moscowToday()) throw new Error('Укажите существующую дату участия в формате ДД/ММ/ГГГГ. Будущая дата недопустима.');
-      const route = entry ? `portfolio/${encodeURIComponent(entry.id)}` : 'portfolio';
-      const { entry: saved } = await api(route, { method: entry ? 'PUT' : 'POST', body });
-      return { id: saved.id, entry: saved };
-    });
-    bindDateInput(form.elements.date);
-  }
-
-  function deleteEntry(entry) {
-    openForm('Удалить участие?', `<p>Запись «${escapeHtml(entry.title)}» исчезнет из вашего портфолио.</p>`,
-      'Удалить', 'Участие удалено',
-      async () => {
-        await api(`portfolio/${encodeURIComponent(entry.id)}`, { method: 'DELETE' });
-        return { id: entry.id };
-      }, true);
-  }
-
-  root.addEventListener('click', (event) => {
-    const button = event.target.closest('button');
-    if (!button || !root.contains(button) || !profileId) return;
-    const { portfolioAdd, portfolioEdit, portfolioDelete, portfolioRefresh } = button.dataset;
-    if (portfolioRefresh !== undefined) refresh();
-    if (!data) return;
-    if (portfolioAdd !== undefined) editEntry();
-    const entry = data.entries.find(({ id }) => id === (portfolioEdit || portfolioDelete));
-    if (entry && portfolioEdit) editEntry(entry);
-    if (entry && portfolioDelete) deleteEntry(entry);
+function fileDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error('Не удалось подготовить фото.'));
+    reader.readAsDataURL(blob);
   });
+}
 
-  return { setProfile, refresh };
+export async function prepareAvatarFile(file) {
+  if (file.size > sourceByteLimit) throw new Error('Выберите фото размером до 15 МБ.');
+  const format = await sourceFormat(file);
+  if (!format) throw new Error('Выберите файл JPG, PNG, WebP или HEIC.');
+
+  const expectedType = format === 'heic' && file.type === 'image/heif' ? file.type : 'image/' + format;
+  const source = file.type === expectedType ? file : file.slice(0, file.size, expectedType);
+  const url = URL.createObjectURL(source);
+  try {
+    const image = await loadImage(url).catch(() => {
+      if (format === 'heic') {
+        throw new Error('Браузер не смог открыть HEIC. Сохраните фото в JPG, PNG или WebP и загрузите снова.');
+      }
+      throw new Error('Не удалось открыть фото. Попробуйте другой файл.');
+    });
+    const side = Math.min(image.naturalWidth, image.naturalHeight);
+    if (!side) throw new Error('Не удалось открыть фото.');
+    const canvas = document.createElement('canvas');
+    const sizes = new Set([512, 384, 256].map((size) => Math.min(side, size)));
+    for (const size of sizes) {
+      canvas.width = size;
+      canvas.height = size;
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('Не удалось подготовить фото в этом браузере.');
+      context.imageSmoothingQuality = 'high';
+      context.fillStyle = '#eef2eb';
+      context.fillRect(0, 0, size, size);
+      context.drawImage(image, (image.naturalWidth - side) / 2, (image.naturalHeight - side) / 2, side, side, 0, 0, size, size);
+
+      for (const type of ['image/webp', 'image/jpeg']) {
+        for (const quality of [0.9, 0.75, 0.6]) {
+          const blob = await canvasBlob(canvas, type, quality);
+          if (blob?.type !== type) break;
+          if (blob.size && blob.size <= encodedByteLimit) return await fileDataUrl(blob);
+        }
+      }
+    }
+    throw new Error('Не удалось уменьшить фото до 200 КБ. Попробуйте другой файл.');
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+export function avatarUploadControls(hasStoredPhoto) {
+  return `<div class="avatar-upload">
+    <div class="avatar-upload-actions">
+      <input class="avatar-file-input" data-avatar-file id="avatar-photo-input" type="file"
+        accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.heic,.heif" aria-describedby="avatar-file-hint">
+      <label class="button button-secondary avatar-file-label" for="avatar-photo-input">${hasStoredPhoto ? 'Заменить фото' : 'Загрузить фото'}</label>
+      <button class="text-button avatar-clear" type="button" data-action="remove-avatar-photo" ${hasStoredPhoto ? '' : 'hidden'}>Удалить фото</button>
+    </div>
+    <p class="form-hint avatar-upload-hint" id="avatar-file-hint">JPG, PNG или WebP до 15 МБ. HEIC зависит от поддержки браузера.</p>
+    <div class="avatar-upload-preview" data-avatar-preview hidden>
+      <button class="avatar-choice" type="button" data-avatar="new-photo" data-avatar-draft aria-pressed="false" aria-label="Выбрать новое фото">
+        <span class="avatar" aria-hidden="true"><img alt=""></span>
+      </button>
+      <span class="form-hint">Новое фото</span>
+    </div>
+    <p class="form-hint avatar-upload-status" data-avatar-status role="status" tabindex="-1"></p>
+    <p class="form-error avatar-upload-error" id="avatar-file-error" data-avatar-error role="alert" hidden></p>
+  </div>`;
+}
+
+export function createAvatarUpload(selectAvatar) {
+  const drafts = new WeakMap();
+
+  function getDraft(field) {
+    if (!drafts.has(field)) {
+      const draft = { image: '', pending: null };
+      drafts.set(field, draft);
+      field.addEventListener('keydown', (event) => handleEnter(event, field, draft));
+    }
+    return drafts.get(field);
+  }
+
+  function selectedAvatar(field) {
+    return field.querySelector('[data-avatar][aria-pressed="true"]');
+  }
+
+  function submitAvatar(field) {
+    const form = field.closest('form[data-avatar-enter-save]');
+    if (!form || !field.closest('dialog')?.open) return;
+    const submit = form.querySelector('button[type="submit"]');
+    if (submit && !submit.disabled) form.requestSubmit(submit);
+  }
+
+  function handleEnter(event, field, draft) {
+    if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229 ||
+        event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) return;
+    const target = event.target;
+    const preview = target.closest('[data-avatar-draft]');
+    const editing = field.closest('form[data-avatar-enter-save]');
+    if (draft.pending && (preview || target.matches('[data-avatar-file], [data-avatar-status]'))) {
+      event.preventDefault();
+      if (!editing || event.repeat) return;
+      draft.pending.saveWhenReady = true;
+      field.querySelector('[data-avatar-status]').textContent = 'Фото будет сохранено после подготовки.';
+      return;
+    }
+    if (!editing || !preview || !draft.image) return;
+    event.preventDefault();
+    if (event.repeat) return;
+    selectAvatar(preview);
+    submitAvatar(field);
+  }
+
+  function updateControls(field, draft) {
+    const hasPhoto = draft.image || field.querySelector('[data-avatar-stored]');
+    const clear = field.querySelector('[data-action="remove-avatar-photo"]');
+    clear.hidden = !hasPhoto && !draft.pending;
+    clear.textContent = draft.pending ? 'Отменить подготовку' : 'Удалить фото';
+    field.querySelector('.avatar-file-label').textContent = hasPhoto ? 'Заменить фото' : 'Загрузить фото';
+  }
+
+  function showFileError(field, message = '') {
+    const input = field.querySelector('[data-avatar-file]');
+    const error = field.querySelector('[data-avatar-error]');
+    error.textContent = message;
+    error.hidden = !message;
+    input.setAttribute('aria-invalid', String(Boolean(message)));
+    input.setAttribute('aria-describedby', message ? 'avatar-file-hint avatar-file-error' : 'avatar-file-hint');
+  }
+
+  async function chooseFile(input) {
+    const file = input.files?.[0];
+    if (!file) return;
+    input.value = '';
+    const field = input.closest('[data-avatar-field]');
+    const draft = getDraft(field);
+    const selection = selectedAvatar(field);
+    const status = field.querySelector('[data-avatar-status]');
+    const request = {};
+    draft.pending = request;
+    showFileError(field);
+    status.textContent = 'Подготавливаем фото…';
+    updateControls(field, draft);
+    if (field.ownerDocument.activeElement === input) status.focus({ preventScroll: true });
+    let saveWhenReady = false;
+    try {
+      const image = await prepareAvatarFile(file);
+      if (draft.pending !== request || !field.isConnected || !field.closest('dialog')?.open) return;
+      draft.image = image;
+      const preview = field.querySelector('[data-avatar-preview]');
+      preview.querySelector('img').src = image;
+      preview.hidden = false;
+      if (selectedAvatar(field) === selection) {
+        const choice = preview.querySelector('[data-avatar-draft]');
+        selectAvatar(choice);
+        choice.focus();
+        saveWhenReady = Boolean(request.saveWhenReady);
+      }
+      status.textContent = field.closest('form[data-avatar-enter-save]') && selectedAvatar(field)?.hasAttribute('data-avatar-draft')
+        ? 'Фото готово. Нажмите Enter, чтобы сохранить анкету.'
+        : 'Фото готово к сохранению.';
+    } catch (error) {
+      if (draft.pending !== request) return;
+      status.textContent = '';
+      showFileError(field, error.message || 'Не удалось подготовить фото.');
+      if (field.ownerDocument.activeElement === status) input.focus({ preventScroll: true });
+    } finally {
+      if (draft.pending === request) {
+        draft.pending = null;
+        updateControls(field, draft);
+      }
+    }
+    if (saveWhenReady) submitAvatar(field);
+  }
+
+  function removePhoto(button) {
+    const field = button.closest('[data-avatar-field]');
+    const draft = getDraft(field);
+    const status = field.querySelector('[data-avatar-status]');
+    const selection = selectedAvatar(field);
+    showFileError(field);
+    if (draft.pending) {
+      draft.pending = null;
+      status.textContent = 'Подготовка фото отменена.';
+      updateControls(field, draft);
+      if (button.hidden) field.querySelector('[data-avatar-file]').focus();
+      return;
+    }
+
+    const stored = field.querySelector('[data-avatar-stored]');
+    const preview = field.querySelector('[data-avatar-preview]');
+    if (selection === stored || selection?.hasAttribute('data-avatar-draft')) {
+      selectAvatar(field.querySelector('[data-avatar=""]'));
+    }
+    draft.image = '';
+    preview.hidden = true;
+    preview.querySelector('img').removeAttribute('src');
+    stored?.remove();
+    status.textContent = stored ? 'Фото будет удалено после сохранения.' : 'Новое фото удалено.';
+    updateControls(field, draft);
+    selectedAvatar(field)?.focus();
+  }
+
+  function submission(form) {
+    const field = form.querySelector('[data-avatar-field]');
+    const draft = getDraft(field);
+    if (draft.pending) throw new Error('Дождитесь окончания подготовки фото или отмените её.');
+    const choice = selectedAvatar(field);
+    if (draft.image && choice?.hasAttribute('data-avatar-draft')) return { avatar: '', avatarImage: draft.image };
+    return { avatar: choice?.dataset.avatar || '' };
+  }
+
+  return { chooseFile, removePhoto, submission };
 }
